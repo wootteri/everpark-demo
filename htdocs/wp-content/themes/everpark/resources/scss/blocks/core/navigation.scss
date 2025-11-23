@@ -1,0 +1,160 @@
+@use '../../utils/mixins';
+
+.wp-block-navigation {
+  $self: &;
+
+  &--primary {
+    @include mixins.xxl {
+      gap: 2rem;
+    }
+
+    // All links
+    & li a {
+      transition: color 220ms ease-in-out;
+    }
+
+
+
+    // First level
+    & > li  {
+      > a {
+        font-size: 1.25rem;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+        color: var(--wp--preset--color--ui-primary) !important;
+
+        @include mixins.breakpoint-desktop-nav {
+          font-size: 1rem;
+        }
+
+        @include mixins.xxl {
+          font-size: 1.25rem;
+        }
+
+        @include mixins.breakpoint-desktop-nav {
+          @include mixins.media-hover {
+            color: var(--wp--preset--color--ui-black) !important;
+          }
+        }
+      }
+
+      // Last item - call to action button style
+      &:last-child {
+        > a {
+          background-color: var(--wp--preset--color--ui-primary) !important;
+          color: var(--wp--preset--color--ui-secondary) !important;
+          font-weight: var(--wp--custom--font-weight--semi-bold);
+          text-transform: uppercase;
+          padding: 0.75rem 1.5rem;
+          border-radius: 0.3rem;
+          border: 2px solid var(--wp--preset--color--ui-primary) !important;
+          &:hover {
+            background-color: var(--wp--preset--color--ui-white) !important;
+            color: var(--wp--preset--color--ui-primary) !important;
+          }
+        }
+      }
+    }
+
+
+    #{$self}__submenu-container {
+      padding-left: 0.25rem !important;
+      padding-right: 0.25rem !important;
+      padding-top: 1em !important;
+      padding-bottom: .5em !important;
+
+      @include mixins.breakpoint-mobile-nav {
+        gap: .75rem !important;
+      }
+
+      @include mixins.breakpoint-desktop-nav {
+        padding: 0.5rem;
+        left: 50% !important;
+        right: 0 !important;
+        transform: translateX(-50%) !important;
+        min-width: 16.5rem !important;
+        background-color: var(--wp--preset--color--ui-primary) !important;
+      }
+
+      .wp-block-navigation-item {
+        a {
+          font-weight: var(--wp--custom--font-weight--semi-bold);
+
+          @include mixins.breakpoint-desktop-nav {
+            @include mixins.media-hover {
+              color: var(--wp--preset--color--ui-black) !important;
+            }
+          }
+
+          &[aria-current='page'] {
+            color: var(--wp--preset--color--ui-black) !important;
+          }
+        }
+      }
+
+      &::before {
+        @include mixins.breakpoint-desktop-nav {
+          content: '';
+          position: absolute;
+          top: -0.5rem;
+          left: 0;
+          right: 0;
+          margin: 0 auto;
+          width: 1rem;
+          height: 1rem;
+          background-color: var(--wp--preset--color--ui-primary);
+          transform: rotate(45deg);
+          z-index: -1;
+        }
+      }
+    }
+
+    #{$self}__responsive-container-content {
+      @include mixins.xl {
+        gap: 2rem;
+      }
+    }
+  }
+
+
+  &__submenu-icon {
+    margin-left: 0.5em !important;
+  }
+}
+
+
+/*
+ * Override WP default styles for desktop
+ */
+
+@include mixins.breakpoint-desktop-nav {
+
+  // Hide hamburger button
+  .wp-block-navigation__responsive-container-open:not(.always-shown) {
+    display: none !important;
+  }
+
+  .wp-block-navigation__responsive-container:not(.hidden-by-default):not(
+      .is-menu-open
+    ) {
+    display: block !important;
+    width: 100%;
+    position: relative;
+    z-index: auto;
+    background-color: inherit;
+  }
+}
+
+/* Change width when the desktop menu is visible */
+@media (min-width: 600px) {
+  .wp-block-navigation__responsive-container-open:not(.always-shown) {
+    display: flex;
+  }
+  .wp-block-navigation__responsive-container:not(.hidden-by-default):not(
+      .is-menu-open
+    ) {
+    display: none;
+  }
+}
+
+

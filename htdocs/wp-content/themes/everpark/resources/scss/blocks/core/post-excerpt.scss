@@ -1,0 +1,17 @@
+.wp-block-post-excerpt {
+  &__more-link {
+    background-color: var(--wp--preset--color--ui-primary);
+    padding-block: var(--wp--preset--spacing--sm);
+    padding-left: var(--wp--preset--spacing--lg);
+    padding-right: var(--wp--preset--spacing--lg);
+    color: var(--wp--preset--color--ui-white);
+    text-decoration: none;
+    font-weight: var(--wp--custom--font-weight--semi-bold);
+    transition:background-color 180ms ease-in-out, color 180ms ease-in-out;
+
+    &:hover {
+      background-color: var(--wp--preset--color--ui-black);
+      color: var(--wp--preset--color--ui-white);
+    }
+  }
+}

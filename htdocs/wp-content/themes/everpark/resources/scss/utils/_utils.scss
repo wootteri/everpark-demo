@@ -1,0 +1,48 @@
+@use 'mixins';
+
+.justify-between {
+  justify-content: space-between;
+}
+
+
+.md-order-2 {
+  @include mixins.md {
+    order: 2;
+  }
+}
+
+.sm-text-center {
+  @include mixins.sm {
+    text-align: center;
+  }
+}
+
+.md-text-center {
+  @include mixins.md {
+    text-align: center;
+  }
+}
+
+.align-stretch {
+  align-self: stretch !important;
+}
+
+.hyphens-manual {
+  hyphens: manual;
+}
+
+.reset-margin {
+  margin: 0 !important;
+}
+
+.full-height {
+  height: 100% !important;
+
+  img {
+    height: 100% !important;
+  }
+}
+
+.underline {
+  text-decoration: underline;
+}

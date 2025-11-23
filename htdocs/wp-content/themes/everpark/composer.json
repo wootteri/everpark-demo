@@ -1,0 +1,23 @@
+{
+    "name": "everpark/everpark-demo",
+    "description": "Everpark Demo Theme",
+    "type": "wordpress-theme",
+    "license": "GPL-3.0-or-later",
+	"scripts": {
+		"build": [
+			"composer dump-autoload -o --no-dev"
+		]
+    },
+    "autoload": {
+        "psr-4": {
+            "Everpark\\": "src/"
+        },
+        "files" : [
+			"src/functions-helpers.php"
+		],
+		"exclude-from-classmap": [
+			"/vendor/composer/"
+		]
+    },
+    "require": {}
+}

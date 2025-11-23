@@ -1,0 +1,63 @@
+@use 'variables';
+
+@mixin media-hover {
+  @media (hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+@mixin breakpoint-mobile-nav {
+  @media screen and (max-width: variables.$breakpoint-mobile-nav) {
+      @content;
+  }
+}
+
+@mixin breakpoint-desktop-nav {
+  @media screen and (min-width: variables.$breakpoint-desktop-nav) {
+      @content;
+  }
+}
+
+@mixin sm {
+  @media screen and (min-width: variables.$breakpoint-sm) {
+    @content;
+  }
+}
+
+@mixin md {
+  @media screen and (min-width: variables.$breakpoint-md) {
+    @content;
+  }
+}
+
+@mixin max-md {
+  @media screen and (max-width: variables.$breakpoint-max-md) {
+    @content;
+  }
+}
+
+@mixin lg {
+  @media screen and (min-width: variables.$breakpoint-lg) {
+    @content;
+  }
+}
+
+@mixin xl {
+  @media screen and (min-width: variables.$breakpoint-xl) {
+    @content;
+  }
+}
+
+@mixin xxl {
+  @media screen and (min-width: variables.$breakpoint-xxl) {
+    @content;
+  }
+}
+
+@mixin sub-xxl {
+  @media screen and (max-width: variables.$breakpoint-xxl) {
+    @content;
+  }
+}

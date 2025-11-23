@@ -1,0 +1,22 @@
+@use '../../utils/mixins';
+.wp-block-button {
+  &.video-button {
+    > a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      line-height: 1;
+      &:after {
+        content: "";
+        width: 2em;
+        height: 1.5em;
+        display: block;
+        mask: url("../../../../public/media/svg/play.svg") no-repeat center;
+        background: currentColor;
+      }
+    }
+  }
+  @include mixins.breakpoint-mobile-nav {
+    margin:0 auto !important;
+  }
+}

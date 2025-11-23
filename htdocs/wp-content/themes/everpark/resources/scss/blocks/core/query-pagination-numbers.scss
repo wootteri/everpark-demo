@@ -1,0 +1,34 @@
+.wp-block-query-pagination-numbers {
+  display: flex;
+  gap: .5rem;
+
+  .page-numbers {
+    background-color: var(--wp--preset--color--grey-10);
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--wp--preset--color--ui-black);
+    font-weight: var(--wp--custom--font-weight--semi-bold);
+    text-decoration: none;
+    transition: background-color 180ms ease-in-out, color 180ms ease-in-out;
+
+    &.current,
+    &:hover {
+      background-color: var(--wp--preset--color--ui-primary);
+      color: var(--wp--preset--color--ui-white);
+    }
+  }
+}
+
+.wp-block-query-pagination-previous,
+.wp-block-query-pagination-next {
+  font-size: 1rem;
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    text-decoration: underline;
+  }
+}

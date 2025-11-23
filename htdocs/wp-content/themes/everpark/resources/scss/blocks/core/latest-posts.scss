@@ -1,0 +1,36 @@
+.wp-block-latest-posts {
+
+  & > li  {
+    background-color: var(--wp--preset--color--ui-white);
+    display: flex;
+    flex-direction: column;
+    min-height:650px;
+    position: relative;
+  }
+  &__post-title {
+    font-size: var(--wp--preset--font-size--heading-medium);
+    font-weight: var(--wp--custom--font-weight--semi-bold);
+    color: var(--wp--preset--color--ui-primary);
+    text-decoration: none;
+    padding: 1.5rem 0 0 3rem;
+    box-sizing: border-box;
+    display: inline-block;
+    min-height: 7rem;
+  }
+  &__post-excerpt {
+    padding: 1.5rem 0 0 3rem;
+  }
+
+  &__read-more {
+    display:block;
+    text-decoration: none;
+    position:absolute;
+    bottom:2rem;
+    font-weight: var(--wp--custom--font-weight--semi-bold);
+    color: var(--wp--preset--color--ui-primary);
+    &:after {
+      content: '→';
+      margin-left: 0.5rem;
+    }
+  }
+}

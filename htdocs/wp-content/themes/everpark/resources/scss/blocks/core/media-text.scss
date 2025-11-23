@@ -1,0 +1,8 @@
+.wp-block-media-text {
+
+  .wp-block-media-text__content {
+    @media screen and (max-width: 599px) {
+      padding: 0;
+    }
+  }
+}
